@@ -10,10 +10,27 @@
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
     background-color: var(--color-bg);
     color: #FAFAFA;
   }
+}
+
+/* Custom Font Typography Utility Classes */
+.font-heading {
+  font-family: 'Chakra Petch', sans-serif !important;
+  font-weight: 600 !important;
+}
+
+.font-subheading {
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-weight: 400 !important;
+}
+
+.font-body {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 300 !important;
 }
 
 /* Custom Scrollbar */
@@ -123,4 +140,150 @@
 
 .animate-pulse-glow {
   animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* Terminal & Cyber CRT Overlay Utilities */
+.bg-cyber-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(37, 99, 235, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.18) 1px, transparent 1px);
+}
+
+.bg-cyber-grid-dense {
+  background-size: 20px 20px;
+  background-image: 
+    linear-gradient(to right, rgba(56, 189, 248, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.1) 1px, transparent 1px);
+}
+
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.25),
+    rgba(0, 0, 0, 0.25) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+@keyframes scanline-beam {
+  0% {
+    top: -10%;
+  }
+  100% {
+    top: 110%;
+  }
+}
+
+.animate-crt-beam {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(56, 189, 248, 0.35),
+    transparent
+  );
+  animation: scanline-beam 6s linear infinite;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.crt-vignette {
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+}
+
+/* ===== TEAM PAGE — Cyber/Digital Brutalism (scoped to /team only) ===== */
+.team-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.28) 1px, transparent 1px);
+}
+
+.team-grid-dense {
+  background-size: 16px 16px;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+}
+
+.team-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.32),
+    rgba(0, 0, 0, 0.32) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+@keyframes team-beam {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+
+.team-beam {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(to bottom, transparent, rgba(37, 99, 235, 0.45), transparent);
+  animation: team-beam 6s linear infinite;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.team-vignette {
+  box-shadow: inset 0 0 130px rgba(0, 0, 0, 0.92);
+  pointer-events: none;
+}
+
+/* RGB-split glitch flicker for the hero heading */
+@keyframes team-glitch {
+  0%, 88%, 100% { text-shadow: 0 0 transparent; }
+  90% { text-shadow: 2px 0 #ff2d55, -2px 0 #22d3ee; }
+  92% { text-shadow: -2px 0 #ff2d55, 2px 0 #22d3ee; }
+  94% { text-shadow: 2px 0 #ff2d55, -2px 0 #22d3ee; }
+  96% { text-shadow: 0 0 transparent; }
+}
+
+.team-glitch {
+  animation: team-glitch 6s infinite;
+}
+
+/* ===== ZEPHYR PAGE — Cosmic Gateway (scoped to /zephyr only) ===== */
+.zephyr-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.28),
+    rgba(0, 0, 0, 0.28) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+.zephyr-vignette {
+  box-shadow: inset 0 0 130px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+
+/* RGB-split glitch flicker for the hero heading */
+@keyframes zephyr-glitch {
+  0%, 88%, 100% { text-shadow: 0 0 transparent; }
+  90% { text-shadow: 2px 0 #ff2d55, -2px 0 #a855f7; }
+  92% { text-shadow: -2px 0 #ff2d55, 2px 0 #a855f7; }
+  94% { text-shadow: 2px 0 #ff2d55, -2px 0 #a855f7; }
+  96% { text-shadow: 0 0 transparent; }
+}
+
+.zephyr-glitch {
+  animation: zephyr-glitch 6s infinite;
 }
